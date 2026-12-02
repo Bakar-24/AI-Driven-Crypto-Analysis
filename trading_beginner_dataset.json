@@ -1,0 +1,1097 @@
+{
+  "meta": {
+    "project": "Islamic-Compliant Trading Education AI",
+    "purpose": "Comprehensive spot trading education for beginners to advanced traders",
+    "disclaimer": "This dataset is for educational purposes only. No financial advice. All trading involves risk.",
+    "compliance_note": "Only spot trading included (no futures/leverage as per Islamic finance principles)",
+    "version": "1.0",
+    "last_updated": "2024-01-20"
+  },
+
+  "core_principles": {
+    "islamic_finance_compliance": [
+      "Spot trading only - no interest-based leverage",
+      "No gambling-like speculation (Qimar)",
+      "Avoid excessive uncertainty (Gharar)",
+      "Trade real assets, not derivatives",
+      "Ethical investments only"
+    ],
+    "trading_fundamentals": [
+      "Risk management first",
+      "Capital preservation over profit seeking",
+      "Education before execution",
+      "Patience and discipline are key",
+      "Process over outcome"
+    ]
+  },
+
+  "categories": [
+    {
+      "category_id": "CAT_001",
+      "category_name": "Absolute Beginner Foundations",
+      "level": "Beginner",
+      "description": "Basic concepts every new trader must understand",
+      "topics": [
+        {
+          "id": "ABF_01",
+          "question": "What is trading and how is it different from investing?",
+          "answer": "Trading involves buying and selling assets frequently to profit from short-term price movements, while investing means holding assets for longer periods to benefit from growth and dividends.",
+          "explanation": [
+            "Trading: Short-term focus (minutes to months)",
+            "Investing: Long-term focus (years to decades)",
+            "Traders profit from volatility",
+            "Investors profit from economic growth"
+          ],
+          "example": "A trader might buy Bitcoin and sell it after a 10% rise in a week. An investor buys Bitcoin and holds it for 5+ years.",
+          "warnings": [
+            "Trading requires active time commitment",
+            "Higher transaction costs in trading",
+            "Short-term trading has higher tax implications in some regions"
+          ],
+          "suggested_next_questions": [
+            "What is spot trading specifically?",
+            "How much time does trading require daily?"
+          ]
+        },
+        {
+          "id": "ABF_02",
+          "question": "What is spot trading and why is it recommended for beginners?",
+          "answer": "Spot trading means buying an asset at its current market price and taking immediate ownership. You buy the actual asset, not a contract or derivative.",
+          "explanation": [
+            "Immediate settlement (typically T+2 in stocks, instant in crypto)",
+            "You own the actual asset",
+            "No expiration dates",
+            "No forced liquidation risk",
+            "Simpler to understand"
+          ],
+          "example": "Buying 1 Bitcoin at $40,000 and having 1 Bitcoin in your wallet.",
+          "islamic_compliance_note": "Spot trading is halal as it involves real asset transfer without interest or excessive uncertainty.",
+          "warnings": [
+            "You still bear full downside risk",
+            "No leverage means profits are smaller per trade",
+            "Requires full capital for each purchase"
+          ],
+          "suggested_next_questions": [
+            "What are the alternatives to spot trading?",
+            "Why should Muslims avoid leverage trading?"
+          ]
+        },
+        {
+          "id": "ABF_03",
+          "question": "How much money do I need to start trading?",
+          "answer": "Start with money you can afford to lose completely - typically $100-$500 for absolute beginners to learn without emotional pressure.",
+          "explanation": [
+            "First 6 months: Focus on learning, not profits",
+            "Small capital reduces emotional decision-making",
+            "Allows for multiple small mistakes",
+            "Platform minimums vary ($10-100 usually)"
+          ],
+          "example_scenarios": [
+            "Student: $100 learning budget",
+            "Employed beginner: $500 risk capital",
+            "Never use: Emergency funds, rent money, loans"
+          ],
+          "warnings": [
+            "90%+ of beginners lose money initially",
+            "Never trade with borrowed money",
+            "Start small even if you have large capital"
+          ],
+          "suggested_next_questions": [
+            "How much should I risk per trade?",
+            "What percentage of my savings is safe for trading?"
+          ]
+        },
+        {
+          "id": "ABF_04",
+          "question": "What are the most common beginner mistakes?",
+          "answer": "The top 5 beginner mistakes are: 1) Overtrading 2) No risk management 3) Emotional trading 4) Chasing losses 5) No trading plan.",
+          "detailed_explanations": [
+            {
+              "mistake": "Overtrading",
+              "explanation": "Making too many trades due to boredom or FOMO, leading to high fees and impulsive decisions"
+            },
+            {
+              "mistake": "No stop losses",
+              "explanation": "Letting losses run indefinitely hoping they'll recover"
+            },
+            {
+              "mistake": "Emotional trading",
+              "explanation": "Making decisions based on fear or greed rather than strategy"
+            },
+            {
+              "mistake": "Revenge trading",
+              "explanation": "Trying to immediately recover losses, usually making them worse"
+            },
+            {
+              "mistake": "Strategy hopping",
+              "explanation": "Changing methods after every loss without proper testing"
+            }
+          ],
+          "prevention_tips": [
+            "Write down every trade with reason",
+            "Set daily/weekly trade limits",
+            "Always use stop losses",
+            "Review trades weekly",
+            "Paper trade first"
+          ],
+          "suggested_next_questions": [
+            "How do I create my first trading plan?",
+            "What is FOMO in trading?"
+          ]
+        }
+      ]
+    },
+
+    {
+      "category_id": "CAT_002",
+      "category_name": "Risk Management & Psychology",
+      "level": "Beginner-Intermediate",
+      "description": "Managing risk and emotions - the most critical trading skills",
+      "topics": [
+        {
+          "id": "RMP_01",
+          "question": "What is the 1% risk rule and how do I apply it?",
+          "answer": "The 1% rule means risking no more than 1% of your total trading capital on any single trade.",
+          "calculation_example": "If you have $1,000 trading capital: Maximum risk per trade = $1,000 × 1% = $10. If stop loss is 5% below entry, position size = $10 ÷ 5% = $200.",
+          "step_by_step": [
+            "Step 1: Calculate 1% of total capital",
+            "Step 2: Determine stop loss percentage",
+            "Step 3: Position size = (1% risk) ÷ (stop loss %)",
+            "Step 4: Never exceed this calculation"
+          ],
+          "variations": [
+            "Conservative: 0.5% risk per trade",
+            "Aggressive (experienced): 2% maximum",
+            "Never exceed 5% on any single trade"
+          ],
+          "warnings": [
+            "This protects from account wipeout",
+            "10 consecutive losses at 1% risk = 9.6% capital loss",
+            "10 consecutive losses at 5% risk = 40% capital loss"
+          ],
+          "suggested_next_questions": [
+            "How do I set proper stop losses?",
+            "What is position sizing?"
+          ]
+        },
+        {
+          "id": "RMP_02",
+          "question": "What is risk-reward ratio and why does it matter?",
+          "answer": "Risk-reward ratio compares potential profit to potential loss on a trade. Minimum recommended is 1:1.5, with 1:2 or better being ideal.",
+          "explanation": [
+            "Risk = Distance from entry to stop loss",
+            "Reward = Distance from entry to profit target",
+            "Ratio = Reward ÷ Risk",
+            "Example: Risk $10 to make $20 = 1:2 ratio"
+          ],
+          "importance": [
+            "Allows profitability with <50% win rate",
+            "Example: 40% win rate with 1:2 ratio = profitable",
+            "Forces discipline in trade selection"
+          ],
+          "minimum_standards": [
+            "Never take trades below 1:1",
+            "Beginner target: 1:1.5 minimum",
+            "Intermediate target: 1:2 or better",
+            "Scalping may use 1:1 with high win rate"
+          ],
+          "warnings": [
+            "Don't chase unrealistic ratios",
+            "Market structure determines realistic ratios",
+            "Broader stop loss doesn't always mean better ratio"
+          ],
+          "suggested_next_questions": [
+            "How do I find trades with good risk-reward?",
+            "What win rate do I need with 1:2 ratio?"
+          ]
+        },
+        {
+          "id": "RMP_03",
+          "question": "How do I control emotions while trading?",
+          "answer": "Emotional control comes from systems, not willpower. Create rules and stick to them mechanically.",
+          "emotional_triggers_solutions": [
+            {
+              "emotion": "Fear of missing out (FOMO)",
+              "solution": "Have a watchlist, wait for proper setups, remember missed trades are not losses"
+            },
+            {
+              "emotion": "Fear of loss",
+              "solution": "Use proper position sizing, accept losses as business cost"
+            },
+            {
+              "emotion": "Greed (holding winners too long)",
+              "solution": "Set profit targets in advance, trail stop losses"
+            },
+            {
+              "emotion": "Revenge trading",
+              "solution": "Stop trading after 2 consecutive losses, review what went wrong"
+            }
+          ],
+          "practical_tools": [
+            "Trading journal with emotion column",
+            "Pre-market checklist",
+            "Max daily loss limit (e.g., 3% of capital)",
+            "Mandatory breaks after losses",
+            "No trading during high volatility news"
+          ],
+          "psychological_mindset": [
+            "Trading is probability, not certainty",
+            "Losses are tuition fees for learning",
+            "Focus on process, not P&L",
+            "Detach self-worth from trading results"
+          ],
+          "suggested_next_questions": [
+            "What should be in my trading journal?",
+            "How do I deal with a losing streak?"
+          ]
+        }
+      ]
+    },
+
+    {
+      "category_id": "CAT_003",
+      "category_name": "Technical Analysis - Chart Patterns",
+      "level": "Intermediate",
+      "description": "Price action and chart patterns for spotting opportunities",
+      "topics": [
+        {
+          "id": "TACP_01",
+          "question": "What are support and resistance levels?",
+          "answer": "Support is a price level where buying interest is strong enough to prevent further decline. Resistance is where selling pressure prevents further advance.",
+          "identification_methods": [
+            "Previous swing highs/lows",
+            "Price consolidation areas",
+            "Round numbers (psychological levels)",
+            "Moving averages acting as dynamic levels"
+          ],
+          "how_to_trade": [
+            "Buy near support with stop below",
+            "Sell/short near resistance with stop above",
+            "Breakouts: Enter when price breaks through with volume",
+            "False breakouts: Fade the break when it reverses quickly"
+          ],
+          "strength_indicators": [
+            "Multiple touches increase strength",
+            "Longer timeframes matter more",
+            "Volume confirmation on bounces/breaks",
+            "Time spent at level matters"
+          ],
+          "common_mistakes": [
+            "Trading every bounce without confirmation",
+            "Ignoring higher timeframe levels",
+            "Placing stops too close to level",
+            "Forgetting levels can become opposite (support breaks become resistance)"
+          ],
+          "suggested_next_questions": [
+            "What is a breakout and how do I trade it?",
+            "How do I draw trend lines properly?"
+          ]
+        },
+        {
+          "id": "TACP_02",
+          "question": "What are the most reliable chart patterns?",
+          "answer": "The most statistically reliable patterns are: 1) Head & Shoulders 2) Double Top/Bottom 3) Triangles 4) Flags/Pennants.",
+          "patterns": [
+            {
+              "name": "Head and Shoulders",
+              "description": "Reversal pattern with three peaks (left shoulder, head, right shoulder)",
+              "entry": "Break of neckline",
+              "target": "Distance from head to neckline projected down",
+              "reliability": "High, especially on daily/weekly charts"
+            },
+            {
+              "name": "Double Top/Bottom",
+              "description": "M-shaped (top) or W-shaped (bottom) reversal",
+              "entry": "Break of middle point (neckline)",
+              "target": "Height of pattern projected",
+              "reliability": "Medium-high, needs volume confirmation"
+            },
+            {
+              "name": "Ascending/Descending Triangle",
+              "description": "Consolidation with flat top/bottom and rising/falling other side",
+              "entry": "Breakout from triangle",
+              "target": "Height of triangle added to breakout",
+              "reliability": "Medium, watch for false breakouts"
+            },
+            {
+              "name": "Bull/Bear Flag",
+              "description": "Sharp move followed by small consolidation against trend",
+              "entry": "Breakout from flag",
+              "target": "Measure flagpole length",
+              "reliability": "High for continuation patterns"
+            }
+          ],
+          "pattern_trading_rules": [
+            "Wait for confirmation (close beyond pattern)",
+            "Higher timeframe patterns matter more",
+            "Volume should confirm breakout",
+            "Measure targets but be flexible",
+            "Failed patterns can signal strong reversal"
+          ],
+          "suggested_next_questions": [
+            "How do I avoid false breakouts?",
+            "Which timeframes are best for patterns?"
+          ]
+        }
+      ]
+    },
+
+    {
+      "category_id": "CAT_004",
+      "category_name": "Technical Indicators & Oscillators",
+      "level": "Intermediate-Advanced",
+      "description": "Mathematical indicators for analyzing price action",
+      "topics": [
+        {
+          "id": "TIO_01",
+          "question": "What are moving averages and how do I use them?",
+          "answer": "Moving averages smooth price data to identify trends and potential support/resistance levels.",
+          "types_and_settings": [
+            {
+              "name": "Simple Moving Average (SMA)",
+              "calculation": "Average of last N periods",
+              "common_periods": "20, 50, 100, 200",
+              "best_use": "Trend identification, long-term levels"
+            },
+            {
+              "name": "Exponential Moving Average (EMA)",
+              "calculation": "Weighted average favoring recent prices",
+              "common_periods": "9, 21, 55",
+              "best_use": "Entries, dynamic support/resistance"
+            }
+          ],
+          "trading_applications": [
+            "Trend identification: Price above MA = uptrend, below = downtrend",
+            "Crossovers: Fast MA crossing slow MA signals potential trend change",
+            "Dynamic support/resistance: Price often bounces off MAs",
+            "Multiple MA alignment: All MAs pointing same direction = strong trend"
+          ],
+          "popular_setups": [
+            {
+              "name": "Golden Cross",
+              "description": "50-day EMA crosses above 200-day EMA",
+              "signal": "Long-term bullish",
+              "reliability": "High on weekly/daily"
+            },
+            {
+              "name": "Death Cross",
+              "description": "50-day EMA crosses below 200-day EMA",
+              "signal": "Long-term bearish",
+              "reliability": "High on weekly/daily"
+            },
+            {
+              "name": "EMA Ribbon",
+              "description": "Multiple EMAs (8,13,21,34,55)",
+              "signal": "Trend strength & direction",
+              "reliability": "Medium-high"
+            }
+          ],
+          "warnings": [
+            "MAs are lagging indicators",
+            "Work best in trending markets",
+            "Choppy markets cause whipsaws",
+            "Don't use alone - combine with other tools"
+          ],
+          "suggested_next_questions": [
+            "What is the best moving average combination?",
+            "How do I use moving averages with RSI?"
+          ]
+        },
+        {
+          "id": "TIO_02",
+          "question": "What is RSI and how do I interpret it properly?",
+          "answer": "RSI (Relative Strength Index) measures price momentum and identifies overbought/oversold conditions on a scale of 0-100.",
+          "standard_settings": "14-period RSI is standard. Shorter periods (7-9) for more sensitivity, longer (21-25) for fewer signals.",
+          "key_levels": [
+            "70+ = Traditionally overbought (but can stay overbought in strong trends)",
+            "30- = Traditionally oversold (but can stay oversold in strong downtrends)",
+            "50 = Centerline separating bullish/bearish momentum"
+          ],
+          "advanced_interpretations": [
+            {
+              "concept": "Divergence",
+              "explanation": "Price makes new high/low but RSI doesn't = potential reversal",
+              "reliability": "High, especially on higher timeframes"
+            },
+            {
+              "concept": "Failure Swings",
+              "explanation": "RSI fails to reach overbought/oversold then breaks previous level",
+              "reliability": "Medium-high"
+            },
+            {
+              "concept": "RSI Trendlines",
+              "explanation": "Draw trendlines on RSI itself, break signals momentum shift",
+              "reliability": "Medium"
+            }
+          ],
+          "trading_strategies": [
+            "Oversold bounce in uptrend: Buy when RSI dips to 30-40 in overall uptrend",
+            "Overbought pullback in downtrend: Sell when RSI rallies to 60-70 in downtrend",
+            "Centerline rejection: RSI bounces off 50 level in direction of trend",
+            "Divergence entries: Enter when divergence forms with price action confirmation"
+          ],
+          "common_mistakes": [
+            "Selling just because RSI >70 in strong uptrend",
+            "Buying just because RSI <30 in strong downtrend",
+            "Using RSI alone without trend context",
+            "Ignoring divergence on higher timeframes"
+          ],
+          "suggested_next_questions": [
+            "What is MACD and how does it differ from RSI?",
+            "How do I combine multiple indicators?"
+          ]
+        },
+        {
+          "id": "TIO_03",
+          "question": "What is MACD and how do I trade with it?",
+          "answer": "MACD (Moving Average Convergence Divergence) shows relationship between two EMAs and momentum.",
+          "components": [
+            "MACD Line: 12-period EMA minus 26-period EMA",
+            "Signal Line: 9-period EMA of MACD line",
+            "Histogram: Difference between MACD and Signal line"
+          ],
+          "signals": [
+            {
+              "type": "Crossover",
+              "description": "MACD line crosses signal line",
+              "bullish": "MACD crosses above signal",
+              "bearish": "MACD crosses below signal"
+            },
+            {
+              "type": "Zero Line Cross",
+              "description": "MACD crosses centerline (0)",
+              "bullish": "Above zero = bullish momentum",
+              "bearish": "Below zero = bearish momentum"
+            },
+            {
+              "type": "Divergence",
+              "description": "Price and MACD move opposite",
+              "reliability": "Very high on daily+ timeframes"
+            },
+            {
+              "type": "Histogram Momentum",
+              "description": "Increasing histogram = strengthening momentum",
+              "decreasing": "Weakening momentum, potential reversal"
+            }
+          ],
+          "best_practices": [
+            "Use on daily timeframe or higher for cleaner signals",
+            "Combine with trend analysis (MACD works best with trend)",
+            "Watch for divergences on weekly charts",
+            "Use histogram for early momentum shifts"
+          ],
+          "popular_setups": [
+            "Trend + MACD: Enter in direction of trend on MACD cross",
+            "Divergence + Price Action: Wait for candle confirmation after divergence",
+            "Multiple Timeframe MACD: Align signals across timeframes"
+          ],
+          "suggested_next_questions": [
+            "How do I use MACD histogram specifically?",
+            "What's better: MACD or RSI?"
+          ]
+        }
+      ]
+    },
+
+    {
+      "category_id": "CAT_005",
+      "category_name": "Volume & Market Structure Analysis",
+      "level": "Intermediate-Advanced",
+      "description": "Understanding volume, order flow, and market dynamics",
+      "topics": [
+        {
+          "id": "VMS_01",
+          "question": "Why is volume important in trading?",
+          "answer": "Volume confirms price movements - high volume gives validity to breakouts/breakdowns, while low volume suggests lack of conviction.",
+          "volume_principles": [
+            "Volume precedes price: Often volume increases before big moves",
+            "Breakout validation: Breakouts should have above-average volume",
+            "Exhaustion moves: Very high volume after long move may signal reversal",
+            "Volume divergence: Price moving on low volume = weak move likely to reverse"
+          ],
+          "volume_analysis_tools": [
+            "Volume bars: Compare to recent average",
+            "Volume Profile: Shows volume at specific price levels",
+            "On-Balance Volume (OBV): Cumulative volume indicator",
+            "VWAP: Volume-weighted average price"
+          ],
+          "practical_applications": [
+            "Entering breakouts: Only if volume > 1.5x average",
+            "Exiting positions: Volume drying up in trend = consider taking profits",
+            "Identifying reversals: Climax volume (extremely high) often marks turning points",
+            "Support/resistance: High volume nodes act as strong levels"
+          ],
+          "crypto_specifics": [
+            "Crypto volume can be misleading due to wash trading",
+            "Check multiple exchanges for true volume picture",
+            "Stablecoin volume matters for BTC/ETH pairs",
+            "Watch for volume spikes during major news"
+          ],
+          "suggested_next_questions": [
+            "What is VWAP and how do I use it?",
+            "How do I read volume profile?"
+          ]
+        }
+      ]
+    },
+
+    {
+      "category_id": "CAT_006",
+      "category_name": "Market Cycles & Timeframes",
+      "level": "Intermediate",
+      "description": "Understanding different timeframes and market phases",
+      "topics": [
+        {
+          "id": "MCT_01",
+          "question": "Which timeframes should I trade on as a beginner?",
+          "answer": "Beginners should start with daily (D1) and 4-hour (H4) timeframes for analysis, entering on 1-hour (H1) or 4-hour charts.",
+          "timeframe_hierarchy": [
+            {
+              "name": "Monthly/Weekly",
+              "purpose": "Major trend direction",
+              "holding_period": "Months to years",
+              "beginner_focus": "Awareness only"
+            },
+            {
+              "name": "Daily (D1)",
+              "purpose": "Primary trading direction",
+              "holding_period": "Days to weeks",
+              "beginner_focus": "Main analysis timeframe"
+            },
+            {
+              "name": "4-Hour (H4)",
+              "purpose": "Swing trading, entry timing",
+              "holding_period": "Hours to days",
+              "beginner_focus": "Primary entry timeframe"
+            },
+            {
+              "name": "1-Hour (H1)",
+              "purpose": "Entry precision",
+              "holding_period": "Hours to days",
+              "beginner_focus": "Secondary entry/stop placement"
+            },
+            {
+              "name": "15-Minute (M15)",
+              "purpose": "Scalping, exact entries",
+              "holding_period": "Minutes to hours",
+              "beginner_focus": "Avoid initially"
+            }
+          ],
+          "multiple_timeframe_analysis": [
+            "Step 1: Analyze weekly for major trend",
+            "Step 2: Check daily for trading bias",
+            "Step 3: Use H4 for setup identification",
+            "Step 4: Enter on H1 with H4 confirmation",
+            "Step 5: Place stops using D1/H4 levels"
+          ],
+          "beginner_recommendations": [
+            "Start with D1 charts only for first month",
+            "Add H4 for entries after understanding trends",
+            "Avoid anything below H1 for first 3 months",
+            "Match holding period to timeframe: H4 entries = 1-5 day holds"
+          ],
+          "warnings": [
+            "Lower timeframes have more noise",
+            "Shorter timeframes require more screen time",
+            "Overtrading temptation increases on lower TFs",
+            "Commissions/fees hurt more on short-term trades"
+          ],
+          "suggested_next_questions": [
+            "How do I align multiple timeframes?",
+            "What is the best timeframe for swing trading?"
+          ]
+        },
+        {
+          "id": "MCT_02",
+          "question": "What are market cycles and how do I identify them?",
+          "answer": "Markets move in repeating cycles: Accumulation → Markup → Distribution → Decline.",
+          "cycle_phases": [
+            {
+              "phase": "Accumulation",
+              "characteristics": "Sideways price, low volume, negative sentiment",
+              "smart_money": "Accumulating positions",
+              "retail_sentiment": "Fear, disinterest"
+            },
+            {
+              "phase": "Markup",
+              "characteristics": "Strong uptrend, increasing volume, breakout",
+              "smart_money": "Holding, adding on pullbacks",
+              "retail_sentiment": "Disbelief → Greed"
+            },
+            {
+              "phase": "Distribution",
+              "characteristics": "Topping pattern, high volatility, extreme volume",
+              "smart_money": "Distributing to retail",
+              "retail_sentiment": "Euphoria, FOMO"
+            },
+            {
+              "phase": "Decline",
+              "characteristics": "Downtrend, panic selling, forced liquidation",
+              "smart_money": "Waiting for next accumulation",
+              "retail_sentiment": "Denial → Capitulation"
+            }
+          ],
+          "identification_tools": [
+            "Price action: Trend direction, pattern formation",
+            "Volume: Increasing/decreasing with price moves",
+            "Sentiment indicators: Fear & Greed Index, put/call ratios",
+            "On-chain data (crypto): Exchange flows, holder behavior"
+          ],
+          "trading_implications": [
+            "Accumulation: Begin accumulating quality assets",
+            "Markup: Ride the trend, buy pullbacks",
+            "Distribution: Take profits, tighten stops",
+            "Decline: Preserve capital, avoid catching falling knives"
+          ],
+          "crypto_cycle_specifics": [
+            "4-year Bitcoin halving cycles historically",
+            "Altcoin seasons follow Bitcoin dominance drops",
+            "Market cap rotations between sectors",
+            "Regulatory news often marks cycle turns"
+          ],
+          "suggested_next_questions": [
+            "What is the Bitcoin halving cycle?",
+            "How do I measure market sentiment?"
+          ]
+        }
+      ]
+    },
+
+    {
+      "category_id": "CAT_007",
+      "category_name": "Trading Strategies & Systems",
+      "level": "Intermediate-Advanced",
+      "description": "Complete trading methodologies and systems",
+      "topics": [
+        {
+          "id": "TS_01",
+          "question": "What is a complete trading system and how do I build one?",
+          "answer": "A trading system is a set of rules covering: 1) Market selection 2) Entry criteria 3) Exit criteria 4) Risk management 5) Position sizing.",
+          "system_components": [
+            {
+              "component": "Market Selection",
+              "questions": "Which markets? What time? What conditions?",
+              "example": "BTC/USD only, during London/NY overlap, trending markets only"
+            },
+            {
+              "component": "Entry Signal",
+              "questions": "Exactly what triggers entry?",
+              "example": "Daily trend up + H4 pullback to 50 EMA + RSI > 50 bounce + bullish candle close"
+            },
+            {
+              "component": "Exit Signal",
+              "questions": "When to take profit? When to stop loss?",
+              "example": "Stop loss: 2% below entry. Take profit: 4% above (1:2 RR) OR break of H4 trendline"
+            },
+            {
+              "component": "Risk Management",
+              "questions": "How much per trade? Daily limits?",
+              "example": "1% risk per trade, max 3% daily loss limit, max 5 open positions"
+            },
+            {
+              "component": "Position Sizing",
+              "questions": "How many units/coins?",
+              "example": "Position size = (Account × 1%) ÷ (Entry - Stop Loss distance)"
+            }
+          ],
+          "backtesting_steps": [
+            "1. Define rules precisely in writing",
+            "2. Collect historical data",
+            "3. Test manually on 50+ trades",
+            "4. Calculate expectancy: (Win% × Avg Win) - (Loss% × Avg Loss)",
+            "5. Optimize but don't overfit (curve fit)"
+          ],
+          "minimum_viable_system": [
+            "Positive expectancy over 30+ trades",
+            "Works in multiple market conditions",
+            "Fits your personality and schedule",
+            "Simple enough to execute consistently"
+          ],
+          "common_system_types": [
+            "Trend following: Moving average crossovers, breakout systems",
+            "Mean reversion: RSI oversold/overbought, Bollinger Band reversals",
+            "Breakout trading: Volume-supported breakouts from consolidation",
+            "Swing trading: 4H/Daily timeframes, 2-10 day holds"
+          ],
+          "suggested_next_questions": [
+            "How do I backtest a strategy?",
+            "What is trading expectancy?"
+          ]
+        },
+        {
+          "id": "TS_02",
+          "question": "What are the most proven trading strategies?",
+          "answer": "The most consistently profitable strategies across decades are: 1) Trend following 2) Breakout trading 3) Momentum trading.",
+          "detailed_strategies": [
+            {
+              "name": "Trend Following",
+              "concept": "Trade in direction of established trend",
+              "setup": "Higher highs/lows in uptrend, enter pullbacks",
+              "indicators": "Moving averages, ADX, trendlines",
+              "risk": "Whipsaws in ranging markets",
+              "holding": "Weeks to months"
+            },
+            {
+              "name": "Breakout Trading",
+              "concept": "Trade breakouts from consolidation",
+              "setup": "Price breaks resistance/support with volume",
+              "indicators": "Volume, horizontal levels, volatility",
+              "risk": "False breakouts",
+              "holding": "Days to weeks"
+            },
+            {
+              "name": "Momentum Trading",
+              "concept": "Trade strongly moving assets",
+              "setup": "RSI/MACD confirmation of strong moves",
+              "indicators": "RSI, MACD, Volume",
+              "risk": "Sudden momentum reversal",
+              "holding": "Hours to days"
+            }
+          ],
+          "strategy_selection": [
+            "Choose based on your personality",
+            "Trend following requires patience",
+            "Breakout trading needs quick reactions",
+            "Momentum trading needs screen time",
+            "Match strategy to available time"
+          ],
+          "beginner_recommendation": "Start with simple trend following on daily charts using 20/50 EMA cross with 1:2 risk-reward.",
+          "suggested_next_questions": [
+            "What is the Turtle Trading strategy?",
+            "How do I trade pullbacks specifically?"
+          ]
+        }
+      ]
+    },
+
+    {
+      "category_id": "CAT_008",
+      "category_name": "Fundamental Analysis for Crypto",
+      "level": "Intermediate",
+      "description": "Evaluating projects beyond price charts",
+      "topics": [
+        {
+          "id": "FA_01",
+          "question": "What metrics should I check before buying a cryptocurrency?",
+          "answer": "Critical metrics: 1) Team & background 2) Tokenomics 3) Use case 4) Community 5) Technical fundamentals 6) Market metrics.",
+          "checklist": [
+            {
+              "category": "Team & Background",
+              "items": [
+                "Public team with verifiable credentials",
+                "Previous project experience",
+                "No history of scams/failed projects",
+                "Active development GitHub commits"
+              ]
+            },
+            {
+              "category": "Tokenomics",
+              "items": [
+                "Circulating vs total supply",
+                "Inflation schedule (emission rate)",
+                "Vesting schedules for team/investors",
+                "Token utility (staking, governance, fees)"
+              ]
+            },
+            {
+              "category": "Use Case",
+              "items": [
+                "Solves real problem",
+                "Competitive advantage",
+                "Working product (not just whitepaper)",
+                "Partnerships and adoption"
+              ]
+            },
+            {
+              "category": "Market Metrics",
+              "items": [
+                "Market cap (not just price)",
+                "Trading volume and liquidity",
+                "Exchange listings (top exchanges matter)",
+                "Holder distribution (avoid whale concentration)"
+              ]
+            }
+          ],
+          "red_flags": [
+            "Anonymous team",
+            "Unrealistic promises",
+            "No working product after years",
+            "Concentrated token ownership",
+            "Poor GitHub activity",
+            "Aggressive marketing, weak substance"
+          ],
+          "green_flags": [
+            "Transparent, experienced team",
+            "Real-world adoption",
+            "Strong developer community",
+            "Clear, reasonable tokenomics",
+            "Regular, honest communication"
+          ],
+          "suggested_next_questions": [
+            "What is market cap and why does it matter more than price?",
+            "How do I read a tokenomics chart?"
+          ]
+        }
+      ]
+    },
+
+    {
+      "category_id": "CAT_009",
+      "category_name": "Practical Execution & Tools",
+      "level": "All Levels",
+      "description": "Actual trade execution, platforms, and tools",
+      "topics": [
+        {
+          "id": "PE_01",
+          "question": "What order types should I use and when?",
+          "answer": "Main order types: 1) Market orders 2) Limit orders 3) Stop orders 4) Stop-limit orders.",
+          "order_types": [
+            {
+              "type": "Market Order",
+              "description": "Buy/sell immediately at best available price",
+              "when_to_use": "Quick entry/exit, high urgency",
+              "risk": "Slippage during volatility",
+              "recommendation": "Avoid for entries, okay for exits if needed"
+            },
+            {
+              "type": "Limit Order",
+              "description": "Buy/sell at specific price or better",
+              "when_to_use": "Precise entries, taking profit",
+              "risk": "May not fill if price doesn't reach",
+              "recommendation": "Primary order type for most trading"
+            },
+            {
+              "type": "Stop Order (Stop Loss)",
+              "description": "Becomes market order when price hits level",
+              "when_to_use": "Protecting against losses",
+              "risk": "Slippage on gap moves",
+              "recommendation": "Essential for every trade"
+            },
+            {
+              "type": "Stop-Limit Order",
+              "description": "Becomes limit order when price hits level",
+              "when_to_use": "Stop loss with price control",
+              "risk": "May not fill in fast moves",
+              "recommendation": "Good for normal volatility markets"
+            }
+          ],
+          "best_practices": [
+            "Entries: Always use limit orders",
+            "Stop losses: Use stop-market for guaranteed exit, stop-limit for controlled",
+            "Take profit: Use limit orders",
+            "Never use: Market orders for large positions in illiquid markets"
+          ],
+          "slippage_management": [
+            "Trade liquid markets only",
+            "Avoid news events for large orders",
+            "Use limit orders whenever possible",
+            "Check order book depth before trading"
+          ],
+          "suggested_next_questions": [
+            "What is slippage and how do I avoid it?",
+            "How do I set a trailing stop loss?"
+          ]
+        },
+        {
+          "id": "PE_02",
+          "question": "What tools and platforms do I need?",
+          "answer": "Essential: 1) Trading platform 2) Charting software 3) Journal 4) News aggregator 5) Portfolio tracker.",
+          "tool_categories": [
+            {
+              "category": "Trading Platforms",
+              "recommendations": [
+                "Binance/Coinbase (crypto)",
+                "Interactive Brokers (stocks)",
+                "MetaTrader 4/5 (forex)"
+              ],
+              "criteria": "Security, fees, liquidity, regulatory compliance"
+            },
+            {
+              "category": "Charting Software",
+              "recommendations": [
+                "TradingView (best for most)",
+                "ThinkorSwim (free with TD Ameritrade)",
+                "MT4/MT5 (custom indicators)"
+              ],
+              "criteria": "Indicator library, drawing tools, speed"
+            },
+            {
+              "category": "Trading Journal",
+              "recommendations": [
+                "Tradervue",
+                "Edgewonk",
+                "Simple spreadsheet"
+              ],
+              "criteria": "Ease of use, statistics, charting"
+            },
+            {
+              "category": "News & Data",
+              "recommendations": [
+                "CoinMarketCap/CoinGecko (crypto)",
+                "Bloomberg/Reuters (traditional)",
+                "Twitter lists (curated)"
+              ],
+              "criteria": "Speed, accuracy, relevance"
+            }
+          ],
+          "beginner_setup": [
+            "Start with 1 trading platform",
+            "Use TradingView free account",
+            "Google Sheets for journal",
+            "Set up price alerts, not news feeds"
+          ],
+          "advanced_additions": [
+            "Multiple monitor setup",
+            "Custom TradingView indicators",
+            "Automated journal via API",
+            "Sentiment analysis tools"
+          ],
+          "security_essentials": [
+            "2FA on all accounts",
+            "Hardware wallet for long-term holdings",
+            "Separate email for trading",
+            "Never share API keys with full permissions"
+          ],
+          "suggested_next_questions": [
+            "How do I set up my first trading journal?",
+            "What are the best free trading resources?"
+          ]
+        }
+      ]
+    },
+
+    {
+      "category_id": "CAT_010",
+      "category_name": "Advanced Concepts & Specialized Knowledge",
+      "level": "Advanced",
+      "description": "Advanced techniques and specialized trading knowledge",
+      "topics": [
+        {
+          "id": "AC_01",
+          "question": "What is Wyckoff method and how do I apply it?",
+          "answer": "Wyckoff method analyzes market cycles through accumulation/distribution phases using price, volume, and time.",
+          "key_principles": [
+            "Law of Supply and Demand: Price moves based on supply/demand imbalance",
+            "Law of Cause and Effect: Consolidation (cause) leads to move (effect)",
+            "Law of Effort vs Result: Volume (effort) should confirm price (result)"
+          ],
+          "accumulation_schematic": [
+            "Phase A: Selling climax, preliminary support",
+            "Phase B: Testing, building cause",
+            "Phase C: Spring test (false breakdown)",
+            "Phase D: Rally, breaking resistance",
+            "Phase E: Breakout, uptrend begins"
+          ],
+          "distribution_schematic": [
+            "Phase A: Buying climax, preliminary supply",
+            "Phase B: Rally attempts, building cause",
+            "Phase C: Upthrust test (false breakout)",
+            "Phase D: Decline, breaking support",
+            "Phase E: Breakdown, downtrend begins"
+          ],
+          "practical_applications": [
+            "Identify accumulation zones to buy",
+            "Identify distribution zones to sell/avoid",
+            "Use volume to confirm phases",
+            "Measure cause to project effect (price target)"
+          ],
+          "suggested_next_questions": [
+            "How do I identify a Wyckoff spring?",
+            "What is volume spread analysis?"
+          ]
+        },
+        {
+          "id": "AC_02",
+          "question": "What is market profile and volume profile?",
+          "answer": "Market/Volume Profile shows where trading activity occurred at specific price levels over time.",
+          "key_concepts": [
+            "Value Area: Where 70% of volume occurred (fair price)",
+            "Point of Control (POC): Price with highest volume",
+            "Single Prints: Thin volume areas (potential breakout points)",
+            "Balance vs Imbalance: Consolidation vs trend markets"
+          ],
+          "trading_applications": [
+            "Identify high-volume nodes as support/resistance",
+            "Trade breakouts from low-volume areas",
+            "Mean reversion to value area",
+            "Auction market theory: Price rotates around value"
+          ],
+          "practical_setups": [
+            "Buy at lower value area in uptrend",
+            "Sell at upper value area in downtrend",
+            "Breakout from balance with volume",
+            "Fade moves away from value area without volume"
+          ],
+          "timeframe_recommendations": [
+            "Daily profiles for swing trading",
+            "Weekly profiles for position trading",
+            "Intraday profiles for day trading (30min-4hr)"
+          ],
+          "suggested_next_questions": [
+            "How do I read a TPO chart?",
+            "What is auction market theory?"
+          ]
+        }
+      ]
+    }
+  ],
+
+  "quick_reference_guides": {
+    "indicator_cheat_sheet": {
+      "trend_indicators": [
+        "Moving Averages (20, 50, 200): Trend direction",
+        "ADX (14, >25 = trend): Trend strength",
+        "Ichimoku Cloud: Support/resistance, momentum"
+      ],
+      "momentum_indicators": [
+        "RSI (14, 30/70): Overbought/oversold",
+        "MACD (12,26,9): Trend changes, momentum",
+        "Stochastic (14,3,3): Momentum extremes"
+      ],
+      "volatility_indicators": [
+        "Bollinger Bands (20,2): Volatility, mean reversion",
+        "ATR (14): Stop loss placement, volatility"
+      ],
+      "volume_indicators": [
+        "OBV: Volume flow",
+        "VWAP: Intraday fair value",
+        "Volume Profile: Price levels of activity"
+      ]
+    },
+    "risk_management_rules": [
+      "Max 1-2% risk per trade",
+      "Max 5% risk per day",
+      "Minimum 1:1.5 risk-reward",
+      "Stop loss ALWAYS in place",
+      "Reduce size during drawdown"
+    ],
+    "beginner_progression_path": [
+      "Month 1: Paper trade, learn basics",
+      "Month 2-3: Small real account, practice psychology",
+      "Month 4-6: Develop and test one strategy",
+      "Month 7-12: Refine, scale up gradually"
+    ]
+  },
+
+  "islamic_trading_guidelines": {
+    "permissible": [
+      "Spot trading with full ownership",
+      "Dividend/Staking rewards from owned assets",
+      "Sukuk-compliant investments",
+      "Ethical company stocks (no alcohol, gambling, etc.)"
+    ],
+    "impermissible": [
+      "Margin trading with interest (Riba)",
+      "Futures/options with uncertainty (Gharar)",
+      "Binary options (gambling/Qimar)",
+      "Short selling without ownership",
+      "Highly speculative penny stocks"
+    ],
+    "scholarly_considerations": [
+      "Consult local Islamic scholar for specific cases",
+      "Preference for asset-backed investments",
+      "Avoid excessive speculation",
+      "Ensure underlying business is halal"
+    ]
+  }
+}

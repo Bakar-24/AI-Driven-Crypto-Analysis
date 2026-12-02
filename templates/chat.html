@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Mentor - Learn Spot Trading</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .message-animate {
+            animation: slideIn 0.3s ease-out;
+        }
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+        }
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: #60a5fa;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen">
+    <nav class="glass-card sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-blue-500 p-2 rounded-lg">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                            CRYPTO-ANALYSIS AI
+                        </h1>
+                        <p class="text-xs text-slate-400">Advanced Trading Intelligence Platform</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'home' %}" class="text-slate-300 hover:text-white transition">
+                        <i class="fas fa-user mr-2"></i>Dashboard
+                    </a>
+                    <a href="{% url 'logout' %}" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+                        Logout
+                    </a>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="text-slate-300 hover:text-white transition">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                    <a href="{% url 'registration' %}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition">
+                        Register
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container mx-auto px-4 py-6 max-w-6xl h-screen flex flex-col">
+        
+        <!-- Header -->
+        <div class="bg-slate-800 rounded-2xl p-6 shadow-2xl mb-4 border border-slate-700">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="bg-blue-500 p-3 rounded-xl">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Trading Mentor AI</h1>
+                        <p class="text-slate-400 text-sm">Islamic-Compliant Spot Trading Education</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-xs text-slate-400">Questions Asked</p>
+                        <p class="text-xl font-bold text-blue-400" id="questionCount">0</p>
+                    </div>
+                    <button onclick="resetChat()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg transition">
+                        Reset Chat
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="flex-1 bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 flex flex-col overflow-hidden">
+            
+            <!-- Messages Area -->
+            <div id="chatMessages" class="flex-1 overflow-y-auto p-6 space-y-4 scrollbar-thin">
+                <!-- Initial welcome message -->
+                <div class="flex justify-start message-animate">
+                    <div class="max-w-3xl bg-slate-700 text-slate-100 rounded-2xl px-5 py-3 shadow-lg">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-500 p-2 rounded-lg mt-1">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm leading-relaxed">
+                                    🌟 <strong class="font-bold">Welcome to Your Trading Education Journey!</strong> 🌟<br><br>
+                                    I'm your personal trading mentor, here to guide you from complete beginner to confident trader.<br><br>
+                                    <strong>📚 Essential Foundations Every Trader Must Know:</strong><br>
+                                    1. <strong>Risk Management First</strong> - Protect your capital before seeking profits<br>
+                                    2. <strong>Start Small</strong> - Begin with $100-500 you can afford to lose<br>
+                                    3. <strong>Spot Trading Only</strong> - Own real assets, avoid leverage and derivatives<br>
+                                    4. <strong>Education Over Execution</strong> - Learn before you trade<br>
+                                    5. <strong>Emotional Control</strong> - Trade the plan, not your feelings<br><br>
+                                    <strong>⚠️ Critical Warnings:</strong><br>
+                                    - 90%+ of beginners lose money initially<br>
+                                    - Never trade with borrowed money or funds you need<br>
+                                    - Trading requires consistent time and effort<br>
+                                    - There are NO shortcuts or "get rich quick" methods<br><br>
+                                    <strong>🎯 Let's Begin Your Journey! Ask me anything about trading:</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggested Questions -->
+            <div id="suggestedQuestions" class="px-6 py-3 border-t border-slate-700">
+                <p class="text-xs text-slate-400 mb-2">💡 Suggested Questions:</p>
+                <div id="suggestionsList" class="flex flex-wrap gap-2">
+                    <button onclick="sendSuggestion('What is trading and how is it different from investing?')" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm px-4 py-2 rounded-lg transition border border-slate-600 hover:border-blue-500">
+                        What is trading and how is it different from investing?
+                    </button>
+                    <button onclick="sendSuggestion('What is spot trading and why is it recommended?')" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm px-4 py-2 rounded-lg transition border border-slate-600 hover:border-blue-500">
+                        What is spot trading and why is it recommended?
+                    </button>
+                    <button onclick="sendSuggestion('How much money do I need to start trading?')" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm px-4 py-2 rounded-lg transition border border-slate-600 hover:border-blue-500">
+                        How much money do I need to start trading?
+                    </button>
+                    <button onclick="sendSuggestion('What are the most common beginner mistakes?')" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm px-4 py-2 rounded-lg transition border border-slate-600 hover:border-blue-500">
+                        What are the most common beginner mistakes?
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-6 border-t border-slate-700 bg-slate-800/50">
+                <form id="chatForm" class="flex gap-3">
+                    <input 
+                        type="text" 
+                        id="userInput" 
+                        placeholder="Ask me anything about trading..."
+                        class="flex-1 px-4 py-3 bg-slate-700 text-white rounded-lg border border-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
+                        autocomplete="off"
+                    />
+                    <button 
+                        type="submit"
+                        class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        id="sendButton"
+                    >
+                        <span>Send</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-4">
+            <p class="text-xs text-slate-500">
+                ⚠️ Educational purposes only. Not financial advice. Trade responsibly.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let sessionId = localStorage.getItem('tradingMentorSessionId') || '';
+        let isFirstMessage = !sessionId;
+
+        // Initialize chat on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('Chat initialized. Session ID:', sessionId || 'None');
+            // Focus on input
+            document.getElementById('userInput').focus();
+        });
+
+        // Handle form submission
+        document.getElementById('chatForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            input.value = '';
+            await sendMessage(message);
+        });
+
+        // Helper function for suggestion buttons
+        function sendSuggestion(message) {
+            document.getElementById('userInput').value = '';
+            sendMessage(message);
+        }
+
+        // Get CSRF token function
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        async function sendMessage(message) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const sendButton = document.getElementById('sendButton');
+            
+            // Display user message
+            addMessage('user', message);
+            
+            // Show typing indicator
+            const typingDiv = addTypingIndicator();
+            
+            // Disable input
+            sendButton.disabled = true;
+            document.getElementById('userInput').disabled = true;
+            
+            try {
+                // Get CSRF token
+                const csrftoken = getCookie('csrftoken');
+                
+                console.log('Sending to /chat/message/');
+                
+                const response = await fetch('/chat/message/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: sessionId
+                    })
+                });
+                
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Response data:', data);
+                
+                // Remove typing indicator
+                typingDiv.remove();
+                
+                if (data.error) {
+                    addMessage('assistant', '❌ Error: ' + data.error);
+                } else {
+                    // Save session ID
+                    if (data.session_id) {
+                        sessionId = data.session_id;
+                        localStorage.setItem('tradingMentorSessionId', sessionId);
+                    }
+                    
+                    // Display assistant response
+                    addMessage('assistant', data.response);
+                    
+                    // Update question count
+                    if (data.questions_asked !== undefined) {
+                        document.getElementById('questionCount').textContent = data.questions_asked;
+                    }
+                    
+                    // Display suggested questions
+                    if (data.suggested_questions && data.suggested_questions.length > 0) {
+                        displaySuggestions(data.suggested_questions);
+                    }
+                    
+                    isFirstMessage = false;
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                typingDiv.remove();
+                addMessage('assistant', '❌ Connection error: ' + error.message);
+            }
+            
+            // Re-enable input
+            sendButton.disabled = false;
+            document.getElementById('userInput').disabled = false;
+            document.getElementById('userInput').focus();
+        }
+
+        function addMessage(role, content) {
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} message-animate`;
+            
+            const innerDiv = document.createElement('div');
+            innerDiv.className = `max-w-3xl ${role === 'user' 
+                ? 'bg-blue-600 text-white' 
+                : 'bg-slate-700 text-slate-100'} rounded-2xl px-5 py-3 shadow-lg`;
+            
+            if (role === 'assistant') {
+                // Format markdown-style content
+                content = content
+                    .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold">$1</strong>')
+                    .replace(/\n\n/g, '</p><p class="mt-2">')
+                    .replace(/\n/g, '<br>')
+                    .replace(/(\d+\.)/g, '<br><strong>$1</strong>')
+                    .replace(/🌟|📚|⚠️|🎯|💡/g, '<span class="text-xl">$&</span>');
+                
+                innerDiv.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="bg-blue-500 p-2 rounded-lg mt-1">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm leading-relaxed">${content}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                innerDiv.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-1">
+                            <p class="text-sm">${content}</p>
+                        </div>
+                        <div class="bg-blue-700 p-2 rounded-lg mt-1">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            messageDiv.appendChild(innerDiv);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const messagesContainer = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'flex justify-start';
+            typingDiv.id = 'typingIndicator';
+            
+            typingDiv.innerHTML = `
+                <div class="bg-slate-700 rounded-2xl px-5 py-3 shadow-lg">
+                    <div class="typing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            return typingDiv;
+        }
+
+        function displaySuggestions(suggestions) {
+            const suggestedContainer = document.getElementById('suggestedQuestions');
+            const suggestionsList = document.getElementById('suggestionsList');
+            
+            suggestionsList.innerHTML = '';
+            
+            suggestions.forEach(suggestion => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm px-4 py-2 rounded-lg transition border border-slate-600 hover:border-blue-500';
+                button.textContent = suggestion;
+                button.onclick = () => sendSuggestion(suggestion);
+                suggestionsList.appendChild(button);
+            });
+            
+            suggestedContainer.classList.remove('hidden');
+        }
+
+        async function resetChat() {
+            if (!confirm('Are you sure you want to reset the chat? This will start a new learning session.')) {
+                return;
+            }
+            
+            try {
+                const csrftoken = getCookie('csrftoken');
+                
+                await fetch('/chat/reset/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken
+                    },
+                    body: JSON.stringify({
+                        session_id: sessionId
+                    })
+                });
+                
+                // Clear UI
+                document.getElementById('chatMessages').innerHTML = '';
+                document.getElementById('suggestedQuestions').classList.add('hidden');
+                document.getElementById('questionCount').textContent = '0';
+                
+                // Clear session
+                localStorage.removeItem('tradingMentorSessionId');
+                sessionId = '';
+                isFirstMessage = true;
+                
+                // Add welcome message
+                addMessage('assistant', `🌟 <strong>Welcome to Your Trading Education Journey!</strong> 🌈<br><br>
+                    I'm your personal trading mentor. Ask me anything about trading!`);
+                
+            } catch (error) {
+                console.error('Reset error:', error);
+                alert('Error resetting chat. Please refresh the page.');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced AI Trading Predictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen">
+    <nav class="glass-card sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-blue-500 p-2 rounded-lg">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                            CRYPTO-ANALYSIS AI
+                        </h1>
+                        <p class="text-xs text-slate-400">Advanced Trading Intelligence Platform</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'home' %}" class="text-slate-300 hover:text-white transition">
+                        <i class="fas fa-user mr-2"></i>Dashboard
+                    </a>
+                    <a href="{% url 'logout' %}" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+                        Logout
+                    </a>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="text-slate-300 hover:text-white transition">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                    <a href="{% url 'registration' %}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition">
+                        Register
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-5xl font-bold text-white mb-3 flex items-center justify-center gap-3">
+                <svg class="w-12 h-12 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                </svg>
+                AI Trading Signal Predictor
+            </h1>
+            <p class="text-slate-400 text-lg">Advanced ML Model with Multi-Indicator Analysis</p>
+            <p class="text-slate-500 text-sm mt-2" id="timestamp"></p>
+        </div>
+
+        <!-- Input Form -->
+        <div class="bg-slate-800 rounded-2xl p-8 shadow-2xl mb-8 border border-slate-700">
+            <form id="predictionForm">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <!-- Ticker Symbol with Dropdown -->
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-2">Trading Symbol</label>
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="tickerInput" 
+                                name="ticker" 
+                                value="BTC-USD"
+                                list="popularTickers"
+                                class="w-full px-4 py-3 bg-slate-700 text-white rounded-lg border border-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
+                                placeholder="Type or select ticker">
+                            <datalist id="popularTickers">
+                                <option value="BTC-USD">Bitcoin</option>
+                                <option value="ETH-USD">Ethereum</option>
+                                <option value="BNB-USD">Binance Coin</option>
+                                <option value="XRP-USD">Ripple</option>
+                                <option value="ADA-USD">Cardano</option>
+                                <option value="SOL-USD">Solana</option>
+                                <option value="DOGE-USD">Dogecoin</option>
+                                <option value="DOT-USD">Polkadot</option>
+                                <option value="MATIC-USD">Polygon</option>
+                                <option value="AVAX-USD">Avalanche</option>
+                                <option value="LINK-USD">Chainlink</option>
+                                <option value="UNI-USD">Uniswap</option>
+                                <option value="ATOM-USD">Cosmos</option>
+                                <option value="LTC-USD">Litecoin</option>
+                                <option value="BCH-USD">Bitcoin Cash</option>
+                                <option value="AAPL">Apple</option>
+                                <option value="MSFT">Microsoft</option>
+                                <option value="GOOGL">Google</option>
+                                <option value="AMZN">Amazon</option>
+                                <option value="TSLA">Tesla</option>
+                                <option value="META">Meta</option>
+                                <option value="NVDA">NVIDIA</option>
+                            </datalist>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Crypto: BTC-USD | Stocks: AAPL</p>
+                    </div>
+
+                    <!-- Time Period -->
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-2">Historical Period</label>
+                        <select id="period" name="period"
+                            class="w-full px-4 py-3 bg-slate-700 text-white rounded-lg border border-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                            <option value="1mo">1 Month</option>
+                            <option value="3mo">3 Months</option>
+                            <option value="6mo">6 Months</option>
+                            <option value="1y" selected>1 Year</option>
+                            <option value="2y">2 Years</option>
+                            <option value="5y">5 Years</option>
+                        </select>
+                    </div>
+
+                    <!-- Interval with 4h option -->
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-2">Time Interval</label>
+                        <select id="interval" name="interval"
+                            class="w-full px-4 py-3 bg-slate-700 text-white rounded-lg border border-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                            <option value="1h">1 Hour</option>
+                            <option value="4h">4 Hours</option>
+                            <option value="1d" selected>1 Day</option>
+                            <option value="1wk">1 Week</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="predictBtn"
+                    class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 rounded-lg transition transform hover:scale-[1.02] shadow-lg">
+                    <span id="btnText">🎯 Generate 3-Tier Trading Signals</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="inline w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Analyzing Market...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMsg" class="hidden bg-red-900 bg-opacity-50 border border-red-600 rounded-lg p-4 mb-6">
+            <p class="text-red-200 font-semibold"></p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="hidden">
+            <!-- Signal Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 shadow-xl">
+                    <h3 class="text-slate-400 font-semibold mb-2">Current Price</h3>
+                    <p class="text-3xl font-bold text-white" id="currentPrice">$0.00</p>
+                </div>
+
+                <div id="signalCard" class="rounded-xl p-6 shadow-xl col-span-2">
+                    <h3 class="text-white font-semibold mb-2">Trading Signal</h3>
+                    <p class="text-4xl font-bold text-white mb-1" id="signal">ANALYZING</p>
+                    <p class="text-lg text-white opacity-90" id="tierName">Calculating...</p>
+                    <div class="mt-2">
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div id="confidenceBar" class="bg-white h-2 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <p class="text-sm text-white mt-1" id="confidence">0% Confidence</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 shadow-xl">
+                    <h3 class="text-slate-400 font-semibold mb-2">Position Size</h3>
+                    <p class="text-3xl font-bold text-blue-400">5.0%</p>
+                    <p class="text-sm text-slate-400 mt-2">Fixed allocation</p>
+                </div>
+            </div>
+
+            <!-- Core Indicators -->
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 shadow-xl mb-6">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Core Technical Indicators
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-slate-700 rounded-lg p-4">
+                        <p class="text-slate-400 text-sm mb-1">RSI (14)</p>
+                        <p class="text-2xl font-bold" id="rsiValue">--</p>
+                        <p class="text-xs text-slate-400 mt-1" id="rsiStatus">--</p>
+                    </div>
+                    <div class="bg-slate-700 rounded-lg p-4">
+                        <p class="text-slate-400 text-sm mb-1">MACD</p>
+                        <p class="text-2xl font-bold" id="macdValue">--</p>
+                        <p class="text-xs text-slate-400 mt-1" id="macdStatus">--</p>
+                    </div>
+                    <div class="bg-slate-700 rounded-lg p-4">
+                        <p class="text-slate-400 text-sm mb-1">EMA (9/21)</p>
+                        <p class="text-lg font-bold" id="emaValues">--</p>
+                        <p class="text-xs text-slate-400 mt-1" id="emaStatus">--</p>
+                    </div>
+                    <div class="bg-slate-700 rounded-lg p-4">
+                        <p class="text-slate-400 text-sm mb-1">Risk/Reward</p>
+                        <p class="text-2xl font-bold text-green-400" id="riskReward">1:0</p>
+                        <p class="text-xs text-slate-400 mt-1">Average ratio</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support & Resistance -->
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 shadow-xl mb-6">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                    </svg>
+                    Support & Resistance Levels
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-green-400 font-semibold mb-3">🟢 Support Levels</h4>
+                        <div id="supportLevels" class="space-y-2">
+                            <!-- Will be populated -->
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-red-400 font-semibold mb-3">🔴 Resistance Levels</h4>
+                        <div id="resistanceLevels" class="space-y-2">
+                            <!-- Will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Tier Entry Points -->
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 shadow-xl mb-6">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"></path>
+                    </svg>
+                    3-Tier Entry Strategy (Total: 5% Position)
+                </h3>
+                <div class="space-y-4" id="entryPoints">
+                    <!-- Will be populated -->
+                </div>
+            </div>
+
+            <!-- 3-Tier Exit Points -->
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 shadow-xl mb-6">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6"></path>
+                    </svg>
+                    3-Tier Exit Strategy
+                </h3>
+                <div class="space-y-4" id="exitPoints">
+                    <!-- Will be populated -->
+                </div>
+            </div>
+
+            <!-- Stop Loss -->
+            <div class="bg-gradient-to-r from-red-900 to-red-800 rounded-xl p-6 border border-red-700 shadow-xl mb-6">
+                <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    Stop Loss (Risk Management)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-red-200 mb-2">Stop Loss Price:</p>
+                        <p class="text-3xl font-bold text-white" id="stopLossPrice">$0.00</p>
+                    </div>
+                    <div>
+                        <p class="text-red-200 mb-2">Max Loss from Average Entry:</p>
+                        <p class="text-3xl font-bold text-white" id="stopLossPct">0%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Chart -->
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 shadow-xl">
+                <h3 class="text-xl font-bold text-white mb-4">Historical Price Action</h3>
+                <canvas id="priceChart" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('timestamp').textContent = 
+                `Last Updated: ${now.toLocaleString('en-US', { 
+                    dateStyle: 'medium', 
+                    timeStyle: 'medium' 
+                })}`;
+        }
+        updateTimestamp();
+        setInterval(updateTimestamp, 1000);
+        let chartInstance = null;
+
+        // Form submission
+        document.getElementById('predictionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = document.getElementById('predictBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoader = document.getElementById('btnLoader');
+            const errorMsg = document.getElementById('errorMsg');
+            const results = document.getElementById('results');
+            
+            // Show loading
+            btn.disabled = true;
+            btnText.classList.add('hidden');
+            btnLoader.classList.remove('hidden');
+            errorMsg.classList.add('hidden');
+            results.classList.add('hidden');
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            try {
+                const response = await fetch('/api/predict/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    displayResults(result);
+                    results.classList.remove('hidden');
+                } else {
+                    throw new Error(result.error || 'Prediction failed');
+                }
+            } catch (error) {
+                errorMsg.classList.remove('hidden');
+                errorMsg.querySelector('p').textContent = error.message;
+            } finally {
+                btn.disabled = false;
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+            }
+        });
+        
+        function displayResults(data) {
+            // Update basic info
+            document.getElementById('currentPrice').textContent = `$${data.current_price.toFixed(2)}`;
+            
+            // Update signal
+            const signal = data.signal.toUpperCase();
+            const tierName = data.tier_name;
+            const confidence = data.confidence;
+            
+            document.getElementById('signal').textContent = signal;
+            document.getElementById('tierName').textContent = tierName;
+            document.getElementById('confidence').textContent = `${confidence.toFixed(1)}% Confidence`;
+            document.getElementById('confidenceBar').style.width = `${confidence}%`;
+            
+            // Color code signal card
+            const signalCard = document.getElementById('signalCard');
+            if (signal === 'BUY') {
+                signalCard.className = 'bg-gradient-to-br from-green-900 to-green-800 rounded-xl p-6 border border-green-700 shadow-xl col-span-2';
+            } else if (signal === 'SELL') {
+                signalCard.className = 'bg-gradient-to-br from-red-900 to-red-800 rounded-xl p-6 border border-red-700 shadow-xl col-span-2';
+            } else {
+                signalCard.className = 'bg-gradient-to-br from-yellow-900 to-yellow-800 rounded-xl p-6 border border-yellow-700 shadow-xl col-span-2';
+            }
+            
+            // Update indicators
+            const ind = data.indicators;
+            const rsi = ind.RSI;
+            document.getElementById('rsiValue').textContent = rsi.toFixed(1);
+            document.getElementById('rsiValue').className = rsi < 30 ? 'text-2xl font-bold text-green-400' : rsi > 70 ? 'text-2xl font-bold text-red-400' : 'text-2xl font-bold text-yellow-400';
+            document.getElementById('rsiStatus').textContent = rsi < 30 ? 'Oversold' : rsi > 70 ? 'Overbought' : 'Neutral';
+            
+            const macd = ind.MACD;
+            document.getElementById('macdValue').textContent = macd.toFixed(4);
+            document.getElementById('macdValue').className = macd > ind.MACD_Signal ? 'text-2xl font-bold text-green-400' : 'text-2xl font-bold text-red-400';
+            document.getElementById('macdStatus').textContent = macd > ind.MACD_Signal ? 'Bullish' : 'Bearish';
+            
+            document.getElementById('emaValues').textContent = `${ind.EMA_9.toFixed(2)} / ${ind.EMA_21.toFixed(2)}`;
+            document.getElementById('emaStatus').textContent = ind.EMA_9 > ind.EMA_21 ? 'Bullish alignment' : 'Bearish alignment';
+            
+            document.getElementById('riskReward').textContent = `1:${data.trade_plan.risk_reward.toFixed(2)}`;
+            
+            // Support & Resistance
+            const sr = data.support_resistance;
+            document.getElementById('supportLevels').innerHTML = sr.support_levels.map((level, i) => 
+                `<div class="bg-slate-700 rounded p-3">
+                    <span class="text-slate-400">S${i + 1}:</span>
+                    <span class="text-green-400 font-bold ml-2">$${level.toFixed(2)}</span>
+                    <span class="text-xs text-slate-400 ml-2">${((data.current_price - level) / level * 100).toFixed(2)}% away</span>
+                </div>`
+            ).join('') || '<p class="text-slate-400">No clear support levels detected</p>';
+            
+            document.getElementById('resistanceLevels').innerHTML = sr.resistance_levels.map((level, i) => 
+                `<div class="bg-slate-700 rounded p-3">
+                    <span class="text-slate-400">R${i + 1}:</span>
+                    <span class="text-red-400 font-bold ml-2">$${level.toFixed(2)}</span>
+                    <span class="text-xs text-slate-400 ml-2">${((level - data.current_price) / data.current_price * 100).toFixed(2)}% away</span>
+                </div>`
+            ).join('') || '<p class="text-slate-400">No clear resistance levels detected</p>';
+            
+            // Entry points
+            const entries = data.trade_plan.entries;
+            document.getElementById('entryPoints').innerHTML = entries.map((entry, i) => {
+                const pctFromCurrent = ((entry.price - data.current_price) / data.current_price * 100).toFixed(2);
+                return `
+                    <div class="bg-gradient-to-r from-green-900/50 to-slate-700 rounded-lg p-4 border border-green-700/30">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-green-400 font-semibold">${entry.label}</p>
+                                <p class="text-2xl font-bold text-white mt-1">$${entry.price.toFixed(2)}</p>
+                                <p class="text-sm text-slate-400 mt-1">${pctFromCurrent > 0 ? '+' : ''}${pctFromCurrent}% from current</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-slate-400 text-sm">Allocation</p>
+                                <p class="text-2xl font-bold text-green-400">${entry.size}%</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Exit points
+            const exits = data.trade_plan.exits;
+            document.getElementById('exitPoints').innerHTML = exits.map((exit, i) => {
+                const profit = ((exit.price - data.trade_plan.avg_entry) / data.trade_plan.avg_entry * 100).toFixed(2);
+                return `
+                    <div class="bg-gradient-to-r from-blue-900/50 to-slate-700 rounded-lg p-4 border border-blue-700/30">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-blue-400 font-semibold">${exit.label}</p>
+                                <p class="text-2xl font-bold text-white mt-1">$${exit.price.toFixed(2)}</p>
+                                <p class="text-sm text-green-400 mt-1">+${profit}% profit target</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-slate-400 text-sm">Exit Size</p>
+                                <p class="text-2xl font-bold text-blue-400">${exit.size}%</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Stop loss
+            const stopLoss = data.trade_plan.stop_loss;
+            const stopLossPct = ((data.trade_plan.avg_entry - stopLoss) / data.trade_plan.avg_entry * 100).toFixed(2);
+            document.getElementById('stopLossPrice').textContent = `$${stopLoss.toFixed(2)}`;
+            document.getElementById('stopLossPct').textContent = `-${stopLossPct}%`;
+            
+            // Draw chart
+            drawChart(data.historical_prices);
+        }
+        
+        function drawChart(historical) {
+            const ctx = document.getElementById('priceChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            const labels = historical.map((_, i) => `${i + 1}`);
+            
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Price',
+                        data: historical,
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: 'rgb(226, 232, 240)' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: 'rgb(148, 163, 184)' },
+                            grid: { color: 'rgba(148, 163, 184, 0.1)' }
+                        },
+                        x: {
+                            ticks: { 
+                                color: 'rgb(148, 163, 184)',
+                                maxTicksLimit: 10
+                            },
+                            grid: { color: 'rgba(148, 163, 184, 0.1)' }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,749 @@
+<!-- templates/home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRYPTO-ANALYSIS AI - Advanced Trading Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        }
+        
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: #3b82f6;
+        }
+        
+        .price-up {
+            color: #10b981;
+        }
+        
+        .price-down {
+            color: #ef4444;
+        }
+        
+        .animated-gradient {
+            background: linear-gradient(-45deg, #3b82f6, #8b5cf6, #3b82f6);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 2px;
+        }
+
+        /* Add these styles to your existing CSS */
+    .news-card {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .category-badge {
+        display: inline-block;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+    
+    .news-category-btn.active {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+    
+    .fa-spin {
+        animation: fa-spin 1s linear infinite;
+    }
+    
+    @keyframes fa-spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    /* Sentiment colors */
+    .sentiment-positive {
+        border-left: 4px solid #10b981;
+    }
+    
+    .sentiment-negative {
+        border-left: 4px solid #ef4444;
+    }
+    
+    .sentiment-neutral {
+        border-left: 4px solid #6b7280;
+    }
+
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-slate-200">
+    <!-- Navigation -->
+    <nav class="glass-card sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-blue-500 p-2 rounded-lg">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                            CRYPTO-ANALYSIS AI
+                        </h1>
+                        <p class="text-xs text-slate-400">Advanced Trading Intelligence Platform</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'home' %}" class="text-slate-300 hover:text-white transition">
+                        <i class="fas fa-user mr-2"></i>Dashboard
+                    </a>
+                    <a href="{% url 'logout' %}" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+                        Logout
+                    </a>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="text-slate-300 hover:text-white transition">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                    <a href="{% url 'registration' %}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition">
+                        Register
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-5xl font-bold mb-4">
+                <span class="bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                    AI-Driven Crypto Analysis
+                </span>
+            </h2>
+            <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+                Professional tools for spot trading analysis, market predictions, and comprehensive education
+            </p>
+        </div>
+
+        <!-- Main Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 mb-12">
+            <!-- Trading Prediction Module -->
+            <div class="glass-card rounded-2xl p-8 card-hover transition-all duration-300">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4 rounded-xl">
+                            <i class="fas fa-robot text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">AI Trading Predictor</h3>
+                            <p class="text-slate-400">Advanced signal analysis</p>
+                        </div>
+                    </div>
+                    <span class="bg-green-500/20 text-green-400 text-sm px-3 py-1 rounded-full">
+                        <i class="fas fa-bolt mr-1"></i> LIVE
+                    </span>
+                </div>
+                
+                <p class="text-slate-300 mb-6">
+                    Get real-time trading signals with MACD, RSI, and EMA analysis. Our AI model provides 3-tier entry/exit points with fixed 5% position sizing for risk management.
+                </p>
+                
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-slate-400">Signal Accuracy</span>
+                        <span class="font-bold text-green-400">86%</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-green-500 to-cyan-500 h-2 rounded-full" style="width: 86%"></div>
+                    </div>
+                </div>
+                
+                <a href="/index/" class="block w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white text-center py-3 rounded-lg font-semibold transition">
+                    <i class="fas fa-rocket mr-2"></i> Launch Predictor
+                </a>
+            </div>
+
+            <!-- Beginner Guidance Chatbot -->
+            <div class="glass-card rounded-2xl p-8 card-hover transition-all duration-300">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4 rounded-xl">
+                            <i class="fas fa-comments text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Trading Mentor AI</h3>
+                            <p class="text-slate-400">Personalized learning assistant</p>
+                        </div>
+                    </div>
+                    <span class="bg-purple-500/20 text-purple-400 text-sm px-3 py-1 rounded-full">
+                        <i class="fas fa-graduation-cap mr-1"></i> LEARN
+                    </span>
+                </div>
+                
+                <p class="text-slate-300 mb-6">
+                    Learn spot trading from scratch with our Islamic-compliant AI mentor. Get personalized guidance, risk management strategies, and real-time answers to your trading questions.
+                </p>
+                
+                <div class="mb-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-800/50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-400">120+</div>
+                            <div class="text-sm text-slate-400">Topics Covered</div>
+                        </div>
+                        <div class="bg-slate-800/50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-green-400">100%</div>
+                            <div class="text-sm text-slate-400">Spot Trading Focus</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="{% url 'chat_view' %}" class="block w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white text-center py-3 rounded-lg font-semibold transition">
+                    <i class="fas fa-brain mr-2"></i> Start Learning
+                </a>
+            </div>
+        </div>
+
+        <!-- Real-time Crypto Prices -->
+        <div class="glass-card rounded-2xl p-8 mb-12">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold flex items-center">
+                        <i class="fas fa-coins text-yellow-500 mr-3"></i>
+                        Live Crypto Market
+                    </h3>
+                    <p class="text-slate-400">Real-time cryptocurrency prices & trends</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <select id="cryptoSelect" class="bg-slate-800 text-white px-4 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-blue-500">
+                            <option value="">Select Coin</option>
+                            {% for coin in crypto_data %}
+                            <option value="{{ coin.id }}">{{ coin.name }} ({{ coin.symbol }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div id="selectedCoinInfo" class="hidden">
+                        <div class="flex items-center space-x-3 bg-slate-800/50 px-4 py-2 rounded-lg">
+                            <img id="coinImage" src="" alt="" class="w-8 h-8 rounded-full">
+                            <div>
+                                <div class="font-bold" id="coinName"></div>
+                                <div class="text-sm text-slate-400" id="coinPrice"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto scrollbar-thin">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-slate-700">
+                            <th class="text-left py-4 px-2 text-slate-400">Coin</th>
+                            <th class="text-right py-4 px-2 text-slate-400">Price</th>
+                            <th class="text-right py-4 px-2 text-slate-400">24h Change</th>
+                            <th class="text-right py-4 px-2 text-slate-400">Market Cap</th>
+                            <th class="text-right py-4 px-2 text-slate-400">7D Trend</th>
+                            <th class="text-right py-4 px-2 text-slate-400">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for coin in crypto_data %}
+                        <tr class="border-b border-slate-800 hover:bg-slate-800/30 transition">
+                            <td class="py-4 px-2">
+                                <div class="flex items-center">
+                                    <img src="{{ coin.image }}" alt="{{ coin.name }}" class="w-8 h-8 rounded-full mr-3">
+                                    <div>
+                                        <div class="font-semibold">{{ coin.name }}</div>
+                                        <div class="text-sm text-slate-400">{{ coin.symbol }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-right py-4 px-2 font-bold">
+                                ${{ coin.current_price|floatformat:2 }}
+                            </td>
+                            <td class="text-right py-4 px-2">
+                                {% if coin.price_change_percentage_24h > 0 %}
+                                <span class="price-up font-bold">
+                                    <i class="fas fa-arrow-up mr-1"></i>
+                                    {{ coin.price_change_percentage_24h|floatformat:2 }}%
+                                </span>
+                                {% else %}
+                                <span class="price-down font-bold">
+                                    <i class="fas fa-arrow-down mr-1"></i>
+                                    {{ coin.price_change_percentage_24h|floatformat:2 }}%
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td class="text-right py-4 px-2 text-slate-300">
+                                ${{ coin.market_cap|floatformat:0 }}
+                            </td>
+                            <td class="text-right py-4 px-2">
+                                {% if coin.price_change_percentage_7d > 0 %}
+                                <span class="text-green-400">
+                                    <i class="fas fa-chart-line mr-1"></i>
+                                    {{ coin.price_change_percentage_7d|floatformat:2 }}%
+                                </span>
+                                {% else %}
+                                <span class="text-red-400">
+                                    <i class="fas fa-chart-line mr-1"></i>
+                                    {{ coin.price_change_percentage_7d|floatformat:2 }}%
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td class="text-right py-4 px-2">
+                                <button onclick="analyzeCoin('{{ coin.id }}')" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm transition">
+                                    <i class="fas fa-chart-bar mr-1"></i> Analyze
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <p class="text-slate-400 text-sm">
+                    <i class="fas fa-sync-alt mr-2"></i>
+                    Data updates every 60 seconds | Source: CoinGecko API
+                </p>
+            </div>
+        </div>
+
+        <!-- Crypto News Section -->
+        <div class="glass-card rounded-2xl p-8">
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h3 class="text-2xl font-bold flex items-center">
+                <i class="fas fa-newspaper text-blue-500 mr-3"></i>
+                Latest Crypto News
+                <span class="ml-3 bg-blue-500/20 text-blue-400 text-sm px-3 py-1 rounded-full">
+                    LIVE <i class="fas fa-wifi ml-1"></i>
+                </span>
+            </h3>
+            <p class="text-slate-400">Real-time cryptocurrency and blockchain news</p>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="flex space-x-2">
+                <button id="newsCategoryAll" class="news-category-btn active bg-blue-500 text-white px-4 py-2 rounded-lg transition" onclick="filterNews('all')">
+                    All
+                </button>
+                <button id="newsCategoryMarket" class="news-category-btn bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition" onclick="filterNews('Market')">
+                    Market
+                </button>
+                <button id="newsCategoryTech" class="news-category-btn bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition" onclick="filterNews('Technology')">
+                    Tech
+                </button>
+                <button id="newsCategoryReg" class="news-category-btn bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition" onclick="filterNews('Regulation')">
+                    Regulation
+                </button>
+            </div>
+            <button onclick="refreshNews()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition" title="Refresh News">
+                <i class="fas fa-redo-alt"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for news in crypto_news %}
+        <div class="news-card bg-slate-800/50 rounded-xl overflow-hidden hover:bg-slate-800 transition-all duration-300 group" data-category="{{ news.category }}">
+            <div class="h-48 overflow-hidden relative">
+                {% if news.image_url %}
+                <img src="{{ news.image_url }}" alt="{{ news.title }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                {% else %}
+                <div class="w-full h-full bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
+                    <i class="fas fa-newspaper text-4xl text-blue-400"></i>
+                </div>
+                {% endif %}
+                <div class="absolute top-0 left-0 right-0 bg-gradient-to-b from-black/60 to-transparent p-4">
+                    <span class="category-badge bg-blue-500/90 text-white text-xs px-3 py-1 rounded-full">
+                        {{ news.category }}
+                    </span>
+                    {% if news.sentiment == 'positive' %}
+                    <span class="ml-2 bg-green-500/90 text-white text-xs px-2 py-1 rounded-full">
+                        <i class="fas fa-arrow-up mr-1"></i> Bullish
+                    </span>
+                    {% elif news.sentiment == 'negative' %}
+                    <span class="ml-2 bg-red-500/90 text-white text-xs px-2 py-1 rounded-full">
+                        <i class="fas fa-arrow-down mr-1"></i> Bearish
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-slate-400">
+                        <i class="far fa-clock mr-1"></i>
+                        {{ news.published_at|slice:":10" }}
+                    </span>
+                    <span class="text-xs text-slate-400">
+                        <i class="fas fa-source mr-1"></i>
+                        {{ news.source }}
+                    </span>
+                </div>
+                <h4 class="font-bold text-lg mb-2 group-hover:text-blue-400 transition line-clamp-2" title="{{ news.title }}">
+                    {{ news.title }}
+                </h4>
+                <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                    {{ news.description }}
+                </p>
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-500 text-sm">
+                        <i class="fas fa-language mr-1"></i>
+                        {{ news.language|upper }}
+                    </span>
+                    <a href="{{ news.url }}" target="_blank" class="text-blue-400 hover:text-blue-300 text-sm font-semibold flex items-center">
+                        Read Full <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- News API Status -->
+    <div class="mt-8 pt-6 border-t border-slate-800">
+        <div class="flex items-center justify-between">
+            <div class="text-slate-500 text-sm">
+                <i class="fas fa-database mr-2"></i>
+                Source: newsdata.io API | 
+                <span id="newsCount" class="font-semibold text-blue-400">{{ crypto_news|length }}</span> articles loaded
+            </div>
+            <a href="#" class="inline-flex items-center text-blue-400 hover:text-blue-300 font-semibold text-sm">
+                <i class="fas fa-external-link-alt mr-2"></i>
+                More News & Analysis
+            </a>
+        </div>
+    </div>
+</div>
+
+    <!-- Features Section -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">Why Choose CRYPTO-ANALYSIS AI?</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">Comprehensive suite of tools designed for both beginners and professional traders</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-6 rounded-2xl text-center">
+                <div class="bg-gradient-to-r from-green-500 to-emerald-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shield-alt text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Risk Management</h3>
+                <p class="text-slate-400">
+                    Built-in risk calculators, position sizing tools, and Islamic-compliant trading guidelines
+                </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl text-center">
+                <div class="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-brain text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">AI-Powered Analysis</h3>
+                <p class="text-slate-400">
+                    Advanced machine learning models for accurate market predictions and signal generation
+                </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl text-center">
+                <div class="bg-gradient-to-r from-cyan-500 to-blue-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-graduation-cap text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Comprehensive Education</h3>
+                <p class="text-slate-400">
+                    From beginner basics to advanced strategies with personalized AI mentorship
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-card mt-12 border-t border-slate-800">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="bg-blue-500 p-2 rounded-lg">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <h4 class="text-xl font-bold">CRYPTO-ANALYSIS AI</h4>
+                    </div>
+                    <p class="text-slate-400 text-sm">
+                        Advanced trading intelligence platform combining AI predictions with comprehensive education.
+                    </p>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Modules</h5>
+                    <ul class="space-y-2">
+                        <li><a href="/trading-predictor/" class="text-slate-400 hover:text-white transition">Trading Predictor</a></li>
+                        <li><a href="{% url 'chat_view' %}" class="text-slate-400 hover:text-white transition">Trading Mentor</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Market Scanner</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Portfolio Tracker</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Resources</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Trading Academy</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Market Analysis</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Risk Calculator</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">API Documentation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Connect</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-white transition">
+                            <i class="fab fa-telegram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-white transition">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-white transition">
+                            <i class="fab fa-discord text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center">
+                <p class="text-slate-500 text-sm">
+                    <i class="fas fa-exclamation-triangle mr-2 text-yellow-500"></i>
+                    Disclaimer: Trading involves substantial risk. Past performance does not guarantee future results. Educational purposes only.
+                </p>
+                <p class="text-slate-500 text-sm mt-2">
+                    © 2024 CRYPTO-ANALYSIS AI. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Coin selection handler
+        document.getElementById('cryptoSelect').addEventListener('change', async function() {
+            const coinId = this.value;
+            if (!coinId) {
+                document.getElementById('selectedCoinInfo').classList.add('hidden');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/get-coin-details/?coin_id=${coinId}`);
+                const data = await response.json();
+                
+                if (!data.error) {
+                    document.getElementById('coinImage').src = data.image;
+                    document.getElementById('coinName').textContent = `${data.name} (${data.symbol})`;
+                    document.getElementById('coinPrice').textContent = `$${data.current_price.toLocaleString()}`;
+                    document.getElementById('selectedCoinInfo').classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error fetching coin details:', error);
+            }
+        });
+        
+        // Analyze coin function
+        function analyzeCoin(coinId) {
+            window.location.href = `/trading-predictor/?coin=${coinId}`;
+        }
+        
+        // Refresh news function
+        function refreshNews() {
+            location.reload();
+        }
+        
+        // Auto-refresh prices every 60 seconds
+        setInterval(() => {
+            const cryptoTable = document.querySelector('tbody');
+            if (cryptoTable) {
+                // Add pulse animation to table
+                cryptoTable.classList.add('pulse');
+                setTimeout(() => {
+                    cryptoTable.classList.remove('pulse');
+                    location.reload();
+                }, 1000);
+            }
+        }, 60000); // 60 seconds
+        
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to all cards
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Auto-scroll news if too many items
+            const newsGrid = document.querySelector('.grid.grid-cols-3');
+            if (newsGrid && newsGrid.children.length > 6) {
+                newsGrid.classList.add('overflow-x-auto', 'flex', 'space-x-6');
+                newsGrid.classList.remove('grid', 'grid-cols-3');
+            }
+        });
+
+
+        // News filtering function
+    function filterNews(category) {
+        const newsCards = document.querySelectorAll('.news-card');
+        const categoryButtons = document.querySelectorAll('.news-category-btn');
+        
+        // Update active button
+        categoryButtons.forEach(btn => {
+            btn.classList.remove('active', 'bg-blue-500', 'text-white');
+            btn.classList.add('bg-slate-800', 'hover:bg-slate-700');
+        });
+        
+        const activeBtn = document.getElementById(`newsCategory${category}`);
+        if (activeBtn) {
+            activeBtn.classList.add('active', 'bg-blue-500', 'text-white');
+            activeBtn.classList.remove('bg-slate-800', 'hover:bg-slate-700');
+        }
+        
+        // Show/hide news cards
+        newsCards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = 'block';
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 50);
+            } else {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    card.style.display = 'none';
+                }, 300);
+            }
+        });
+        
+        // Update count
+        const visibleCards = Array.from(newsCards).filter(card => 
+            category === 'all' || card.dataset.category === category
+        ).length;
+        document.getElementById('newsCount').textContent = visibleCards;
+    }
+    
+    // Refresh news function
+    async function refreshNews() {
+        const refreshBtn = document.querySelector('button[onclick="refreshNews()"] i');
+        refreshBtn.classList.add('fa-spin');
+        
+        try {
+            const response = await fetch('/refresh-news/');
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                location.reload();
+            } else {
+                showNotification('Failed to refresh news. Using cached data.', 'error');
+            }
+        } catch (error) {
+            showNotification('Network error. Please try again.', 'error');
+        } finally {
+            setTimeout(() => {
+                refreshBtn.classList.remove('fa-spin');
+            }, 1000);
+        }
+    }
+    
+    // Notification function
+    function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-lg ${
+            type === 'error' ? 'bg-red-500' : 'bg-green-500'
+        } text-white font-semibold`;
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateX(100px)';
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 3000);
+    }
+    
+    // Auto-refresh news every 5 minutes
+    setInterval(() => {
+        const lastRefresh = localStorage.getItem('lastNewsRefresh');
+        const now = Date.now();
+        
+        if (!lastRefresh || (now - parseInt(lastRefresh)) > 300000) { // 5 minutes
+            console.log('Auto-refreshing news...');
+            refreshNews();
+            localStorage.setItem('lastNewsRefresh', now.toString());
+        }
+    }, 60000); // Check every minute
+
+
+    </script>
+</body>
+</html>

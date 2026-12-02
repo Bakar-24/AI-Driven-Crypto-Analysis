@@ -1,0 +1,345 @@
+<!-- templates/authentication/verify_email.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email - CRYPTO-ANALYSIS AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        }
+        
+        .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        
+        .input-field {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .gradient-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-btn:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 20px rgba(16, 185, 129, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+        
+        .otp-input {
+            letter-spacing: 15px;
+            font-size: 2rem;
+            font-weight: 700;
+            padding-left: 1rem;
+        }
+        
+        .countdown {
+            font-family: monospace;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #3b82f6;
+        }
+        
+        .resend-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .resend-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-slate-200">
+    <!-- Navigation -->
+    <nav class="absolute top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-blue-500 p-2 rounded-lg">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                            CRYPTO-ANALYSIS AI
+                        </h1>
+                        <p class="text-xs text-slate-400">Advanced Trading Intelligence</p>
+                    </div>
+                </div>
+                <a href="{% url 'user_login' %}" class="text-blue-400 hover:text-blue-300 transition">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 min-h-screen flex items-center justify-center py-20">
+        <div class="glass-card rounded-2xl shadow-2xl w-full max-w-lg p-8">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                {% if verified %}
+                <div class="success-icon">
+                    <i class="fas fa-check text-3xl text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-2 text-green-400">Email Verified!</h2>
+                <p class="text-slate-400">Your account has been successfully verified</p>
+                {% else %}
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl mb-4">
+                    <i class="fas fa-envelope text-2xl text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-2">Verify Your Email</h2>
+                <p class="text-slate-400">Enter the 6-digit code sent to your email</p>
+                {% endif %}
+            </div>
+
+            <!-- Messages -->
+            {% if messages %}
+                <div class="mb-6 space-y-3">
+                    {% for message in messages %}
+                    <div class="p-4 rounded-lg {% if message.tags == 'error' %}bg-red-500/10 border border-red-500/20 text-red-400{% else %}bg-green-500/10 border border-green-500/20 text-green-400{% endif %}">
+                        <div class="flex items-center">
+                            <i class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %} mr-3"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if not verified %}
+            <!-- Verification Form -->
+            <form method="POST" class="space-y-6" id="verifyForm">
+                {% csrf_token %}
+                
+                <!-- OTP Code -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">
+                        6-Digit Verification Code *
+                    </label>
+                    <input 
+                        type="text" 
+                        name="otp" 
+                        required
+                        maxlength="6"
+                        pattern="[0-9]{6}"
+                        class="w-full px-4 py-4 input-field rounded-lg focus:outline-none otp-input text-center"
+                        placeholder="123456"
+                        autocomplete="off"
+                        autofocus
+                        value="{{ request.POST.otp|default:'' }}"
+                    >
+                    <p class="text-xs text-slate-500 mt-2 flex items-center justify-center">
+                        <i class="fas fa-envelope-open-text text-blue-400 mr-2"></i>
+                        Check your email inbox for the verification code
+                    </p>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="text-center p-4 bg-slate-800/30 rounded-lg">
+                    <p class="text-sm text-slate-400 mb-2">Code expires in:</p>
+                    <div class="countdown" id="countdown">15:00</div>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    class="w-full gradient-btn text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300"
+                    id="submitBtn"
+                >
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Verify Email
+                </button>
+            </form>
+
+            <!-- Resend Code -->
+            <div class="text-center mt-6">
+                <p class="text-slate-500 text-sm mb-3">
+                    Didn't receive the code?
+                </p>
+                <button 
+                    type="button" 
+                    onclick="resendCode()" 
+                    class="resend-btn text-blue-400 hover:text-blue-300 font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    id="resendBtn"
+                    disabled
+                >
+                    <i class="fas fa-redo-alt mr-2"></i>
+                    Resend Code (<span id="resendTimer">60</span>s)
+                </button>
+            </div>
+            {% else %}
+            <!-- Success Content -->
+            <div class="text-center space-y-6">
+                <div class="p-6 bg-slate-800/30 rounded-lg">
+                    <p class="text-slate-300">
+                        <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                        Your email has been successfully verified.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="{% url 'user_login' %}" class="gradient-btn text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 text-center">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Sign In
+                    </a>
+                    <a href="{% url 'home' %}" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 text-center">
+                        <i class="fas fa-home mr-2"></i>
+                        Home
+                    </a>
+                </div>
+                
+                <div class="p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
+                    <h4 class="font-semibold text-blue-400 mb-2 flex items-center justify-center">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Get Started
+                    </h4>
+                    <p class="text-sm text-slate-400">
+                        Access AI trading predictions, market analysis, and personalized learning.
+                    </p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center py-6 text-slate-500 text-sm">
+        <p>© 2026 CRYPTO-ANALYSIS AI. All rights reserved.</p>
+        <p class="mt-1 text-slate-600">Secure email verification system</p>
+    </div>
+
+    <script>
+        
+        {% if not verified %}
+        
+        // Countdown timer
+        let timeLeft = 15 * 60; // 15 minutes in seconds
+        let resendTime = 60; // 60 seconds for resend
+        
+        function updateCountdown() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('countdown').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft > 0) {
+                timeLeft--;
+                setTimeout(updateCountdown, 1000);
+            } else {
+                document.getElementById('countdown').textContent = 'Expired!';
+                // Disable form submission
+                document.getElementById('submitBtn').disabled = true;
+                document.getElementById('submitBtn').innerHTML = '<i class="fas fa-times-circle mr-2"></i> Code Expired';
+                document.getElementById('submitBtn').classList.remove('gradient-btn');
+                document.getElementById('submitBtn').classList.add('bg-red-500/20', 'text-red-400', 'cursor-not-allowed');
+            }
+        }
+        
+        function updateResendTimer() {
+            const resendBtn = document.getElementById('resendBtn');
+            const resendTimer = document.getElementById('resendTimer');
+            
+            if (resendTime > 0) {
+                resendTimer.textContent = resendTime;
+                resendTime--;
+                setTimeout(updateResendTimer, 1000);
+            } else {
+                resendBtn.disabled = false;
+                resendBtn.innerHTML = '<i class="fas fa-redo-alt mr-2"></i> Resend Code';
+            }
+        }
+        
+        // Resend code function
+        function resendCode() {
+            const resendBtn = document.getElementById('resendBtn');
+            resendBtn.disabled = true;
+            resendBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+            
+            // Simulate API call
+            setTimeout(() => {
+                alert('A new verification code has been sent to your email.');
+                resendTime = 60;
+                updateResendTimer();
+            }, 1000);
+        }
+        
+        // Form submission handler
+        document.getElementById('verifyForm').addEventListener('submit', function(e) {
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Verifying...';
+            
+            // Add a small delay to show the loading state
+            setTimeout(() => {
+                // If form is still submitting, keep loading state
+            }, 100);
+        });
+        
+        // Auto-advance OTP input
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCountdown();
+            updateResendTimer();
+            
+            const otpInput = document.querySelector('input[name="otp"]');
+            otpInput.addEventListener('input', function() {
+                if (this.value.length === 6) {
+                    // Auto-submit form when 6 digits entered
+                    this.form.submit();
+                }
+            });
+        });
+        {% endif %}
+    </script>
+</body>
+</html>

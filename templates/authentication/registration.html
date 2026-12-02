@@ -1,0 +1,467 @@
+<!-- templates/authentication/register.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - CRYPTO-ANALYSIS AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        }
+        
+        .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        
+        .input-field {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .gradient-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-btn:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .password-toggle {
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #94a3b8;
+            transition: color 0.3s ease;
+        }
+        
+        .password-toggle:hover {
+            color: #3b82f6;
+        }
+        
+        .validation-error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .validation-success {
+            color: #10b981;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .country-flag {
+            width: 24px;
+            height: 16px;
+            object-fit: cover;
+            border-radius: 2px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-slate-200">
+    <!-- Navigation -->
+    <nav class="absolute top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-blue-500 p-2 rounded-lg">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                            CRYPTO-ANALYSIS AI
+                        </h1>
+                        <p class="text-xs text-slate-400">Advanced Trading Intelligence</p>
+                    </div>
+                </div>
+                <a href="{% url 'user_login' %}" class="text-blue-400 hover:text-blue-300 transition">
+                    Already have an account? <span class="font-semibold">Sign In</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 min-h-screen flex items-center justify-center py-20">
+        <div class="glass-card rounded-2xl shadow-2xl w-full max-w-lg p-8">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl mb-4">
+                    <i class="fas fa-user-plus text-2xl text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-2">Create Account</h2>
+                <p class="text-slate-400">Join our trading intelligence platform</p>
+            </div>
+
+            <!-- Messages -->
+            {% if messages %}
+                <div class="mb-6 space-y-3">
+                    {% for message in messages %}
+                    <div class="p-4 rounded-lg {% if message.tags == 'error' %}bg-red-500/10 border border-red-500/20 text-red-400{% else %}bg-green-500/10 border border-green-500/20 text-green-400{% endif %}">
+                        <div class="flex items-center">
+                            <i class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %} mr-3"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Registration Form -->
+            <form method="POST" class="space-y-6" id="registrationForm">
+                {% csrf_token %}
+                
+                <!-- Name Fields -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">
+                            First Name *
+                        </label>
+                        <input 
+                            type="text" 
+                            name="fname" 
+                            required
+                            class="w-full px-4 py-3 input-field rounded-lg focus:outline-none"
+                            placeholder="John"
+                            value="{{ request.POST.fname|default:'' }}"
+                        >
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">
+                            Last Name *
+                        </label>
+                        <input 
+                            type="text" 
+                            name="lname" 
+                            required
+                            class="w-full px-4 py-3 input-field rounded-lg focus:outline-none"
+                            placeholder="Doe"
+                            value="{{ request.POST.lname|default:'' }}"
+                        >
+                    </div>
+                </div>
+
+                <!-- Username -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">
+                        Username *
+                    </label>
+                    <input 
+                        type="text" 
+                        name="username" 
+                        required
+                        class="w-full px-4 py-3 input-field rounded-lg focus:outline-none"
+                        placeholder="johndoe123"
+                        value="{{ request.POST.username|default:'' }}"
+                    >
+                    <div id="username-validation" class="validation-message mt-2"></div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">
+                        Email Address *
+                    </label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        required
+                        class="w-full px-4 py-3 input-field rounded-lg focus:outline-none"
+                        placeholder="john@example.com"
+                        value="{{ request.POST.email|default:'' }}"
+                    >
+                    <div id="email-validation" class="validation-message mt-2"></div>
+                </div>
+
+                <!-- Phone Number -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">
+                        Phone Number *
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="tel" 
+                            name="phone" 
+                            required
+                            class="w-full px-4 py-3 input-field rounded-lg focus:outline-none pl-20"
+                            placeholder="300 1234567"
+                            value="{{ request.POST.phone|default:'' }}"
+                        >
+                        <div class="absolute left-4 top-1/2 transform -translate-y-1/2">
+                            <select id="countryCode" class="bg-transparent border-none text-slate-300 focus:outline-none" style="appearance: none; width: 65px;">
+                                <option value="+92">🇵🇰 +92</option>
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+44">🇬🇧 +44</option>
+                                <option value="+91">🇮🇳 +91</option>
+                                <option value="+971">🇦🇪 +971</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Country & Currency -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">
+                            Country *
+                        </label>
+                        <select 
+                            name="country" 
+                            required
+                            class="w-full px-4 py-3 input-field rounded-lg focus:outline-none"
+                            onchange="updateCurrency()"
+                        >
+                            <option value="">Select Country</option>
+                            <option value="PK">🇵🇰 Pakistan</option>
+                            <option value="IN">🇮🇳 India</option>
+                            <option value="US">🇺🇸 United States</option>
+                            <option value="GB">🇬🇧 United Kingdom</option>
+                            <option value="CA">🇨🇦 Canada</option>
+                            <option value="AU">🇦🇺 Australia</option>
+                            <option value="DE">🇩🇪 Germany</option>
+                            <option value="FR">🇫🇷 France</option>
+                            <option value="AE">🇦🇪 UAE</option>
+                            <option value="SA">🇸🇦 Saudi Arabia</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">
+                            Currency *
+                        </label>
+                        <input 
+                            type="text" 
+                            name="currency" 
+                            required
+                            readonly
+                            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-lg focus:outline-none"
+                            placeholder="Auto-filled"
+                            id="currencyInput"
+                        >
+                    </div>
+                </div>
+
+                <!-- Passwords -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">
+                        Password *
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required
+                            minlength="8"
+                            class="w-full px-4 py-3 input-field rounded-lg focus:outline-none pr-12"
+                            placeholder="Minimum 8 characters"
+                        >
+                        <button 
+                            type="button" 
+                            onclick="togglePassword('password', 'passwordToggle')" 
+                            class="absolute password-toggle"
+                            id="passwordToggle"
+                        >
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-2">
+                        Must contain letters, numbers, and special characters
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">
+                        Confirm Password *
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirm_password" 
+                            required
+                            minlength="8"
+                            class="w-full px-4 py-3 input-field rounded-lg focus:outline-none pr-12"
+                            placeholder="Re-enter your password"
+                        >
+                        <button 
+                            type="button" 
+                            onclick="togglePassword('confirmPassword', 'confirmPasswordToggle')" 
+                            class="absolute password-toggle"
+                            id="confirmPasswordToggle"
+                        >
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div id="password-match" class="validation-message mt-2"></div>
+                </div>
+
+                <!-- Terms Agreement -->
+                <div class="flex items-start space-x-3">
+                    <input 
+                        type="checkbox" 
+                        id="terms" 
+                        name="terms" 
+                        required
+                        class="mt-1 rounded border-slate-600 bg-slate-800 text-blue-500 focus:ring-blue-500"
+                    >
+                    <label for="terms" class="text-sm text-slate-400">
+                        I agree to CRYPTO-ANALYSIS AI's 
+                        <a href="#" class="text-blue-400 hover:text-blue-300">Terms of Service</a> 
+                        and 
+                        <a href="#" class="text-blue-400 hover:text-blue-300">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    class="w-full gradient-btn text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300"
+                    id="submitBtn"
+                >
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Create Account
+                </button>
+            </form>
+
+            <!-- Login Link -->
+            <div class="text-center mt-8 pt-6 border-t border-slate-800">
+                <p class="text-slate-500">
+                    Already have an account? 
+                    <a href="{% url 'user_login' %}" class="text-blue-400 hover:text-blue-300 font-semibold">
+                        Sign In Here
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center py-6 text-slate-500 text-sm">
+        <p>© 2026 CRYPTO-ANALYSIS AI. All rights reserved.</p>
+        <p class="mt-1 text-slate-600">Trading involves risk. Past performance does not guarantee future results.</p>
+    </div>
+
+    <script>
+        // Password toggle functionality
+        function togglePassword(fieldId, toggleId) {
+            const field = document.getElementById(fieldId);
+            const toggle = document.getElementById(toggleId);
+            const icon = toggle.querySelector('i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        // Update currency based on country
+        function updateCurrency() {
+            const countrySelect = document.querySelector('select[name="country"]');
+            const currencyInput = document.getElementById('currencyInput');
+            
+            const countryCurrencyMap = {
+                'PK': 'PKR', 'IN': 'INR', 'US': 'USD', 'GB': 'GBP',
+                'CA': 'CAD', 'AU': 'AUD', 'DE': 'EUR', 'FR': 'EUR',
+                'AE': 'AED', 'SA': 'SAR', 'JP': 'JPY', 'CN': 'CNY'
+            };
+            
+            const selectedCountry = countrySelect.value;
+            currencyInput.value = countryCurrencyMap[selectedCountry] || '';
+        }
+        
+        // Password match validation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const matchDiv = document.getElementById('password-match');
+            
+            if (confirmPassword) {
+                if (password === confirmPassword) {
+                    matchDiv.innerHTML = '<span class="validation-success"><i class="fas fa-check-circle mr-1"></i> Passwords match</span>';
+                    this.classList.remove('border-red-500');
+                    this.classList.add('border-green-500');
+                } else {
+                    matchDiv.innerHTML = '<span class="validation-error"><i class="fas fa-times-circle mr-1"></i> Passwords do not match</span>';
+                    this.classList.remove('border-green-500');
+                    this.classList.add('border-red-500');
+                }
+            } else {
+                matchDiv.innerHTML = '';
+                this.classList.remove('border-red-500', 'border-green-500');
+            }
+        });
+        
+        // Form submission handler
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Creating Account...';
+            
+            // Validate passwords match
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                return false;
+            }
+            
+            return true;
+        });
+        
+        // Auto-focus on first name field
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('input[name="fname"]').focus();
+            
+            // Set default country code based on country selection
+            const countrySelect = document.querySelector('select[name="country"]');
+            const countryCodeSelect = document.getElementById('countryCode');
+            
+            countrySelect.addEventListener('change', function() {
+                const countryCodeMap = {
+                    'PK': '+92', 'US': '+1', 'GB': '+44', 'IN': '+91',
+                    'AE': '+971', 'SA': '+966', 'CA': '+1', 'AU': '+61'
+                };
+                
+                const selectedCountry = this.value;
+                if (countryCodeMap[selectedCountry]) {
+                    countryCodeSelect.value = countryCodeMap[selectedCountry];
+                }
+            });
+        });
+    </script>
+</body>
+</html>
